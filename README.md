@@ -1,8 +1,9 @@
 # ทีวีไทย 90s–2000s · Thai TV 90s–2000s
 
 A retro CRT television that channel-surfs Thai clips from 1990–2009: music videos, commercials,
-soap openings, cartoons, movie trailers, news, game shows, sports and station idents. Every clip plays
-from its original uploader on YouTube.
+soap openings, cartoons, movie trailers, news, game shows, sports and station idents. Channel 10 is American TV from the
+same years: commercials, network promos and bumpers, show intros. It stays out of "Everything", which is Thai only.
+Every clip plays from its original uploader on YouTube.
 
 The site is plain HTML and JavaScript (`index.html`, `data.js`, `data90.js`) with no build step.
 

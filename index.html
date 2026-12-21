@@ -7,7 +7,7 @@
 <script>try{var s=JSON.parse(localStorage.getItem("thaitv")||"{}");if(s.theme)document.documentElement.dataset.theme=s.theme;if(s.lang)document.documentElement.lang=s.lang}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>ทีวีไทย 90s–2000s</title>
-<meta name="claude:search" content="A retro Thai TV that plays Thai music videos, commercials, soap openings, cartoons, movie trailers, news, game shows, sports and station idents from 1990 to 2009. An unbranded black 90s CRT television with visible scan lines, set in a clean, minimal page with a channel list, era switch, year filter and playlist. Light and dark themes, Thai and English interface, full screen and zoom, touch gestures on phones. Channel-surf with static between clips.">
+<meta name="claude:search" content="A retro Thai TV that plays Thai music videos, commercials, soap openings, cartoons, movie trailers, news, game shows, sports and station idents from 1990 to 2009, plus a channel of American commercials, promos and show intros from the same years. An unbranded black 90s CRT television with visible scan lines, set in a clean, minimal page with a channel list, era switch, year filter and playlist. Light and dark themes, Thai and English interface, full screen and zoom, touch gestures on phones. Channel-surf with static between clips.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -135,6 +135,7 @@ input[type=range]{width:clamp(70px,9vw,120px);accent-color:var(--ink)}
 .chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .chs .k{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:none;text-align:left}
 .chs .k b{font:700 13px "Chakra Petch",sans-serif;color:var(--muted)}
+.chs .k[data-n="0"]{grid-column:1/-1}
 .chs .k:hover{border-color:var(--line2)}
 .chs .k.cur{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
 .chs .k.cur b{color:inherit;opacity:.65}
@@ -254,7 +255,9 @@ const CH = window.CHANNELS;
 for(const c of CH) c.clips = c.clips.concat((window.CLIPS90||{})[c.key]||[]);
 const ERAS = {"90":[1990,1999],"00":[2000,2009],"all":[1990,2009]};
 const inEra = y => y>=ERAS[st.era][0] && y<=ERAS[st.era][1];
-const ALL = {n:0,key:"all",th:"รวมทุกช่อง",en:"Everything",clips:CH.flatMap(c=>c.clips.map(x=>[...x,c.n]))};
+// channels from abroad have their own slot but stay out of "Everything", which is Thai TV only
+const ABROAD = new Set(["usa"]);
+const ALL = {n:0,key:"all",th:"รวมทุกช่อง",en:"Everything",clips:CH.filter(c=>!ABROAD.has(c.key)).flatMap(c=>c.clips.map(x=>[...x,c.n]))};
 const LIST = [ALL,...CH];
 // ---- localization ----
 const I18N={
@@ -262,7 +265,7 @@ const I18N={
   tv:"โทรทัศน์",fsExit:"ออกจากเต็มจอ",tapSound:"แตะจอเพื่อเปิดเสียง",zoom:"ขยายภาพ",zoomTip:"ขยายภาพให้เต็มจอทีวี (Z)",fs:"เต็มจอ",fsTip:"เต็มหน้าจอ (F หรือดับเบิลคลิกที่จอ)",
   seek:"ตำแหน่งคลิป",powerTip:"เปิด/ปิด (P)",turnOn:"เปิดทีวี",turnOff:"ปิดทีวี",prev:"คลิปก่อนหน้า",prevTip:"คลิปก่อนหน้า (←)",next:"ข้ามคลิป",nextTip:"ข้ามคลิป (→)",
   chDn:"ช่องก่อนหน้า",chDnTip:"ช่องก่อนหน้า (↓)",chUp:"ช่องถัดไป",chUpTip:"ช่องถัดไป (↑)",mute:"ปิดเสียง",muteTip:"ปิดเสียง (M)",vol:"ระดับเสียง",
-  hintKeys:"ปุ่มลัด: P เปิด/ปิด, ↑ ↓ เปลี่ยนช่อง, → ข้ามคลิป, ← ย้อนกลับ, 0–9 เลือกช่อง, E สลับยุค, M ปิดเสียง, + − เสียง, F เต็มจอ, Z ขยายภาพ.",
+  hintKeys:"ปุ่มลัด: P เปิด/ปิด, ↑ ↓ เปลี่ยนช่อง, → ข้ามคลิป, ← ย้อนกลับ, 0–10 เลือกช่อง, E สลับยุค, M ปิดเสียง, + − เสียง, F เต็มจอ, Z ขยายภาพ.",
   hintTouch:"บนจอ: ปัดซ้าย ข้ามคลิป, ปัดขวา ย้อนกลับ, ปัดขึ้น/ลง เปลี่ยนช่อง, แตะสองครั้ง เต็มจอ.",
   about:"คลิปทั้งหมดเล่นจาก YouTube ของผู้อัปโหลดเดิม ถ้าคลิปไหนเปิดไม่ได้ ทีวีจะข้ามไปเอง",ytLink:"ดูคลิปนี้บน YouTube",
   channels:"ช่อง",years:"ปี พ.ศ.",allYears:"ทุกปี",clips:n=>n+" คลิป",year:y=>"พ.ศ. "+(y+543),yearNone:"พ.ศ. ----",yearChip:y=>String(y+543),
@@ -272,7 +275,7 @@ const I18N={
   tv:"Television",fsExit:"Exit full screen",tapSound:"Tap the screen for sound",zoom:"Zoom",zoomTip:"Fill the TV screen (Z)",fs:"Full screen",fsTip:"Full screen (F, or double-click the screen)",
   seek:"Clip position",powerTip:"On/off (P)",turnOn:"Turn on",turnOff:"Turn off",prev:"Previous clip",prevTip:"Previous clip (←)",next:"Skip clip",nextTip:"Skip clip (→)",
   chDn:"Previous channel",chDnTip:"Previous channel (↓)",chUp:"Next channel",chUpTip:"Next channel (↑)",mute:"Mute",muteTip:"Mute (M)",vol:"Volume",
-  hintKeys:"Shortcuts: P on/off, ↑ ↓ change channel, → skip, ← back, 0–9 pick a channel, E switch era, M mute, + − volume, F full screen, Z zoom.",
+  hintKeys:"Shortcuts: P on/off, ↑ ↓ change channel, → skip, ← back, 0–10 pick a channel, E switch era, M mute, + − volume, F full screen, Z zoom.",
   hintTouch:"On the screen: swipe left to skip, right to go back, up or down to change channel, double-tap for full screen.",
   about:"All clips play from their original uploaders on YouTube. If a clip will not play, the TV skips it.",ytLink:"Watch this clip on YouTube",
   channels:"Channels",years:"Year",allYears:"All years",clips:n=>n+(n===1?" clip":" clips"),year:y=>String(y),yearNone:"----",yearChip:y=>String(y),
@@ -484,12 +487,20 @@ $("seek").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();seekTo((e.
 $("seek").onkeydown=e=>{if(!(st.on&&ready))return;const d=player.getDuration()||0,s=player.getCurrentTime()||0;
   if(e.key==="ArrowRight"){e.preventDefault();player.seekTo(Math.min(d,s+10),true)}
   else if(e.key==="ArrowLeft"){e.preventDefault();player.seekTo(Math.max(0,s-10),true)}};
+// number keys: 1 then 0 within a second picks channel 10, like a real remote
+let digBuf=null,digT=0;
+function goCh(n){if(!st.on){st.ch=n;clearHash();power()}else tune(n)}
+function digit(d){
+  if(digBuf!==null){clearTimeout(digT);const n=digBuf*10+d;digBuf=null;if(LIST[n]){goCh(n);return}}
+  if(d>0&&d*10<LIST.length){digBuf=d;digT=setTimeout(()=>{digBuf=null;goCh(d)},1000);return}
+  goCh(d);
+}
 addEventListener("keydown",e=>{
   if(e.target&&e.target.closest&&e.target.closest("input,textarea,[role=slider]"))return;
   const k=e.key;
   if(k==="ArrowUp"){e.preventDefault();chStep(1)}else if(k==="ArrowDown"){e.preventDefault();chStep(-1)}
   else if(k==="ArrowRight")next();else if(k==="ArrowLeft")prev();
-  else if(/^[0-9]$/.test(k)){if(!st.on){st.ch=+k;clearHash();power()}else tune(+k)}
+  else if(/^[0-9]$/.test(k))digit(+k);
   else if(k==="e"||k==="E")setEra({"90":"00","00":"all","all":"90"}[st.era]);
   else if(k==="f"||k==="F")toggleFs();else if(k==="z"||k==="Z")setZoom(!zoom);
   else if(k==="Escape"&&$("screen").classList.contains("fs"))toggleFs();

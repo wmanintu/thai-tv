@@ -14,14 +14,18 @@ export const KEY = {
   movies: /ตัวอย่าง|trailer|teaser|ภาพยนตร์|หนังไทย/i,
   news: /ข่าว|news|เพลงชาติ|แถลง|ประกาศ|รายงานพิเศษ|เหตุการณ์/i,
   variety: /เกมโชว์|game\s*show|วาไรตี้|variety|ชิงร้อย|เวทีทอง|คุณพระช่วย|ทไวไลท์|ปลดหนี้|แฟนพันธุ์แท้|แฟน พันธุ์แท้|เกมทศกัณฐ์|ตีสิบ|ระเบิดเถิดเทิง|ชิงช้าสวรรค์|เกมเศรษฐี|ยุทธการขยับเหงือก|เพชฌฆาตความเครียด|กิ๊กดู๋|คู่หูคู่ฮา|วิก 07|ทอล์คโชว์|talk show|โชว์|รายการ/i,
+  // USA: American TV of the time. Titles are English, so this channel skips the Thai-only rule.
+  usa: /commercials?\b|\bads?\b|music video|official (hd |4k |hq )?(music )?video|\bMTV\b|\bVH1\b|bumpers?\b|idents?\b|promos?\b|station id|sign[- ]?off|intro|opening|theme song|trailer|teaser|news|\b(NBC|ABC|CBS|FOX|PBS|WB|UPN|Nickelodeon|Cartoon Network|Disney Channel|TGIF|Toonami|Kids WB)\b/i,
   sports: /กีฬา|ฟุตบอล|football|soccer|มวย|boxing|ซีเกมส์|sea\s*games|เอเชียนเกมส์|asian\s*games|โอลิมปิก|olympic|ทีมชาติ|ไทยลีก|ตะกร้อ|วอลเลย์|แบดมินตัน|เทนนิส|ภราดร|สมรักษ์|เกียรติศักดิ์|ซิโก้|world\s*cup|ฟุตซอล|futsal|กอล์ฟ|ยกน้ำหนัก/i,
 };
 // longest clip allowed per channel, in seconds
-export const MAXLEN = { music: 600, idents: 900, ads: 900, lakorn: 900, kids: 1800, movies: 600, news: 1800, variety: 2700, sports: 1800 };
+export const MAXLEN = { music: 600, idents: 900, ads: 900, lakorn: 900, kids: 1800, movies: 600, news: 1800, variety: 2700, sports: 1800, usa: 1800 };
 
 // never wanted, on any channel
 const BAD = /reaction|รีแอค|รีแอ็ค|#shorts|\bshorts\b|คัฟเวอร์|\bcover\b|tiktok|ล้อเลียน|parody|remake|สปอย|สรุป|เล่าเรื่อง|รีวิว|review|\bAI\b|minecraft|roblox|gta|ดูดวง|ทำนาย|podcast|พอดแคสต์|live\b|ไลฟ์สด|ep\.?\s*\d{2,}|full\s*movie|เต็มเรื่อง|ดูหนังออนไลน์|202[0-9]|201[5-9]|25[6][0-9]/i;
 const MUSIC_BAD = /karaoke|คาราโอเกะ|instrumental|เนื้อเพลง|lyrics?|remix|แดนซ์|dance\s*ver|เปียโน|piano|guitar|กีตาร์|ร้องสด|ประกวด|concert|คอนเสิร์ต|ไตเติ้ล|โฆษณา|ละคร/i;
+// not American, for the USA channel
+const NOT_US = /[\u0E00-\u0E7F]|\bUK\b|british|\bBBC\b|\bITV\b|channel 4|australia|aussie|canad|\bCBC\b|japan|\bCM\b|コマーシャル|[\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]|german|deutsch|french|france|español|mexic|brasil|brazil|ital|india|philippin|korea|dubbed|doblado|\bNZ\b|new zealand|TVNZ|\basia|premios|pro tv|\bTV ?[1-9]\b|romania|norw|dansk|danish|swed|dutch|nederland|polsk|poland|russia|turk|greek|arab|europe|latin|argentin|chile|colombia|peru\b|venezuel|ireland|irish|scotland|singapore|malaysia|indonesia|vietnam|hong kong|taiwan|chin(a|ese)|world cup|eurovision|\bA[- ]Channel\b|\bCTV\b|global tv|\bYTV\b|muchmusic|teletoon|\bRTL\b|\bZDF\b|\bTF1\b|\bRAI\b|\bTVE\b|\bSBS\b|nine network|seven network|network ten|mytv|calgary|scottish|aktuellt|channel 9|rai ?uno|\brai\b|rete ?4|handan|\bRCTV\b|neighbours|millennium dome|swiss chalet|\bPH\b|shakthi|studio 23|holden|imedi|toonami la\b|cbeebies|cheez tv|the one show|werbung|zee tv|fifth gear|ginebra|tv patrol|\bUBC\b|renault|vauxhall|reklama|uefa|\beuro\b|twisties|ampuh|\bOBB\b|indosiar|\bRCTI\b|\bSCTV\b|\bTPI\b|\bABS-CBN|\bGMA\b|\bTVB\b|\bNHK\b|\bKBS\b|\bMBC\b|\bSBT\b|globo|televisa|\bCanal\b|\bTVI\b|\bSIC\b|\bRTP\b|\bNRK\b|\bSVT\b|\bDR1\b|\bYLE\b|\bORF\b|\bSRF\b|\bRTÉ\b|\bSTV\b|\bUTV\b|\bHTV\b|\bGMTV\b|\bCITV\b|\bCBBC\b|\bCITV\b|\bnickelodeon uk|\bsky one|\bfoxtel|\bABC1\b|\bABC2\b|\bTVO\b|[ñãõçâêôàèìòùäöüß¿¡]/i;
 const FOREIGN_FILMS = /ตัวอย่างเสียงโรง|ricky|hard\s*boiled|cold war|fargo|the mask|ก๊อดซิลล่า|day after tomorrow|wind chill|เดธโน้ต|ดาราภาพยนตร์|รวมตัวอย่างรายการ|อนุทิน|ภาพยนตร์สั้น|หนังไทยสั้น|ม้วนที่ไม่มีชื่อ|แนะนำหนังไทย|ฉากหนัง|ชวนดู/i;
 
 // the year a title names; null when there is none in range, or it also names a recent year (a look-back video)
@@ -40,6 +44,11 @@ export const cleanTitle = t => t.replace(/\s+/g, " ").replace(/^[\s|\-–]+|[\s|
 // does this title (with this length in seconds) belong on channel k? returns its year, or null
 export function accept(k, t, len) {
   if (!KEY[k] || !KEY[k].test(t) || BAD.test(t)) return null;
+  if (k === "usa") {
+    if (NOT_US.test(t) || /karaoke|lyrics?|instrumental|remix|full (episode|game|broadcast)|gameplay|guess the|kids? knows|best ads|hot mess|concert|perform|interrupts|acoustic|award show/i.test(t)) return null;
+    if (!len || len < 8 || len > MAXLEN[k]) return null;
+    return yearOf(t);
+  }
   if (!/[\u0E00-\u0E7F]|thai/i.test(t)) return null;                                  // Thai content only
   if (k !== "ads" && k !== "kids" && /โฆษณา|commercial|\bTVC\b/i.test(t)) return null;  // ads go on the ads channel
   if (k === "music" && MUSIC_BAD.test(t)) return null;
@@ -65,6 +74,7 @@ export const YEAR_QUERIES = {
   variety: y => [`เกมโชว์ ${BE(y)}`, `รายการทีวี ${BE(y)} วาไรตี้`],
   sports: y => [`ฟุตบอลไทย ${BE(y)}`, `ซีเกมส์ ${BE(y)}`, `ข่าวกีฬา ${BE(y)}`],
   idents: y => [`ไตเติ้ลช่อง ${BE(y)}`, `ident ช่อง ${BE(y)}`, `ปิดสถานี ${BE(y)}`],
+  usa: y => [`${y} commercials`, `${y} TV promos bumpers`],
 };
 // broad searches limited to videos uploaded since the last run, newest first
 export const RECENT_QUERIES = {
@@ -77,7 +87,10 @@ export const RECENT_QUERIES = {
   variety: ["เกมโชว์ เก่า", "รายการทีวีเก่า"],
   sports: ["ข่าวกีฬา ปี 25", "ฟุตบอลไทย คลาสสิก"],
   idents: ["ไตเติ้ลช่อง", "ปิดสถานี", "ident ช่อง"],
+  usa: ["90s commercials", "2000s commercials", "90s TV bumpers"],
 };
+// channels that search YouTube as seen from another country, in another language
+export const SEARCH_REGION = { usa: { regionCode: "US", relevanceLanguage: "en" } };
 export function allYearQueries() {
   const out = [];
   for (let y = FIRST_YEAR; y <= LAST_YEAR; y++) for (const k in YEAR_QUERIES) for (const q of YEAR_QUERIES[k](y)) out.push([k, q]);

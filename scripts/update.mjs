@@ -17,7 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { accept, cleanTitle, allYearQueries, RECENT_QUERIES } from "./rules.mjs";
+import { accept, cleanTitle, allYearQueries, RECENT_QUERIES, SEARCH_REGION } from "./rules.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const F = { d00: path.join(ROOT, "data.js"), d90: path.join(ROOT, "data90.js"), state: path.join(ROOT, "data", "state.json"), log: path.join(ROOT, "UPDATES.md") };
@@ -135,7 +135,7 @@ if (KEY && !CHECK_ONLY) {
   try {
     for (const [k, q, extra] of jobs) {
       if (units + 100 + 20 > BUDGET) break;          // keep a little for the details call
-      const j = await api("search", { part: "snippet", type: "video", maxResults: 50, q, regionCode: "TH", relevanceLanguage: "th", videoEmbeddable: "true", ...extra }, 100);
+      const j = await api("search", { part: "snippet", type: "video", maxResults: 50, q, regionCode: "TH", relevanceLanguage: "th", ...SEARCH_REGION[k], videoEmbeddable: "true", ...extra }, 100);
       searched++;
       for (const it of j.items || []) {
         const id = it.id && it.id.videoId; if (!id || have.has(id) || state.removed[id] || found.has(id)) continue;
