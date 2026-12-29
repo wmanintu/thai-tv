@@ -1,5 +1,6 @@
 // Thai TV, 2000–2009. Every entry is a YouTube video id + label + year (CE).
 // Maintained by scripts/update.mjs (runs quarterly on GitHub Actions); hand edits are kept.
+window.UPDATED = "2026-12-21";
 window.CHANNELS = [
   { n: 1, key: "music", th: "เพลงฮิต", en: "Music videos", clips: [
     ["RXZ5X_LGX9Q","LOSO - ใจสั่งมา",2000],

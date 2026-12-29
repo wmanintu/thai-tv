@@ -21,6 +21,8 @@ The site is plain HTML and JavaScript (`index.html`, `data.js`, `data90.js`) wit
   YouTube or the network failed). Removed clips are never added back.
 - Every run is listed in [`UPDATES.md`](UPDATES.md) with what was added and removed, so you can skim it
   and delete anything that does not fit. Hand edits to `data.js` and `data90.js` are kept.
+- The page shows the date the clip list last changed (`window.UPDATED` in `data.js`). A run that adds and removes
+  nothing leaves it as it is.
 
 Each visitor's browser also remembers, for 30 days, any clip YouTube refuses to play, and skips it.
 
@@ -56,5 +58,8 @@ Settings for `scripts/update.mjs` (environment variables): `QUOTA_BUDGET` (defau
 
 ## Notes
 
+- The interface uses [98.css](https://github.com/jdan/98.css) 0.1.21 (MIT), stored unmodified in `vendor/98.css`.
+  The dark theme, touch sizes and Thai font are overrides in `index.html`. Its pixel font is left out because
+  it has no Thai letters.
 - No logos or brand marks: the TV is an unbranded 90s set.
 - Clip titles are the uploaders' own. The app links to each clip on YouTube.

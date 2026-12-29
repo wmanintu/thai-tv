@@ -175,7 +175,7 @@ const fmt = arr => arr.map(x => "    " + JSON.stringify(x)).join(",\n");
 function writeData() {
   for (const c of CH) c.clips.sort((a, b) => (a[2] || 0) - (b[2] || 0));
   for (const k in N90) N90[k].sort((a, b) => (a[2] || 0) - (b[2] || 0));
-  const d = `// Thai TV, 2000–2009. Every entry is a YouTube video id + label + year (CE).\n// Maintained by scripts/update.mjs (runs quarterly on GitHub Actions); hand edits are kept.\nwindow.CHANNELS = [\n`
+  const d = `// Thai TV, 2000–2009. Every entry is a YouTube video id + label + year (CE).\n// Maintained by scripts/update.mjs (runs quarterly on GitHub Actions); hand edits are kept.\nwindow.UPDATED = "${today}";\nwindow.CHANNELS = [\n`
     + CH.map(c => `  { n: ${c.n}, key: ${JSON.stringify(c.key)}, th: ${JSON.stringify(c.th)}, en: ${JSON.stringify(c.en)}, clips: [\n${fmt(c.clips)}\n  ]}`).join(",\n") + "\n];\n";
   const e = `// Thai TV, 1990–1999: extra clips per channel key, merged into window.CHANNELS by the page. [id, label, year CE]\nwindow.CLIPS90 = {\n`
     + Object.keys(N90).map(k => `  ${k}: [\n${fmt(N90[k])}\n  ]`).join(",\n") + "\n};\n";
