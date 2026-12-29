@@ -56,5 +56,8 @@ Settings for `scripts/update.mjs` (environment variables): `QUOTA_BUDGET` (defau
 
 ## Notes
 
+- The interface uses [98.css](https://github.com/jdan/98.css) 0.1.21 (MIT), stored unmodified in `vendor/98.css`.
+  The dark theme, touch sizes and Thai font are overrides in `index.html`. Its pixel font is left out because
+  it has no Thai letters.
 - No logos or brand marks: the TV is an unbranded 90s set.
 - Clip titles are the uploaders' own. The app links to each clip on YouTube.
