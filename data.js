@@ -1,6 +1,6 @@
 // Thai TV, 2000–2009. Every entry is a YouTube video id + label + year (CE).
 // Maintained by scripts/update.mjs (runs quarterly on GitHub Actions); hand edits are kept.
-window.UPDATED = "2026-12-21";
+window.UPDATED = "2027-01-01";
 window.CHANNELS = [
   { n: 1, key: "music", th: "เพลงฮิต", en: "Music videos", clips: [
     ["RXZ5X_LGX9Q","LOSO - ใจสั่งมา",2000],
@@ -44,6 +44,7 @@ window.CHANNELS = [
     ["4Qr460eX3qE","คณาคำ - เชื่อ",2000],
     ["fftDKEspuag","ขี้หึง #บังโต #เพลงฮิตยุค2000 #เพลงอมตะ #เพลงเพราะ",2000],
     ["jBw7K0TlvUA","รวมเพลงฮิตยุค 90-2000 โคตรเพราะ โคตรกินใจวัย90‘s #60minuteslongplay #ฟังเพลง",2000],
+    ["GO9Hq2QH_6I","มุมฟังเพลงสตริง | เพลงสตริงยุค 2000 ฮิตตลอดกาล ร้องตามได้ทุกเพลง #504",2000],
     ["vcVznvFbA5A","อ่ำ อัมรินทร์ - ขอบคุณครับ",2001],
     ["hf3kT4PZgVI","TAXI - ต้อยต่ำกับต้อยติ่ง",2001],
     ["M9eAJlPAPXE","กะลา - ขอเป็นตัวเลือก",2001],
@@ -705,11 +706,13 @@ window.CHANNELS = [
     ["mrNDyuCV_Mo","OST - คมฅน (พ.ศ. 2550 ) - คมฅน - ดิษฐ์ Smile Buffalo",2007],
     ["3kOs73J8Ma8","สังข์​ทอง​ลูกแม่ -​ แอน มิตรชัย (ละคร​พื้นบ้าน สังข์​ทอง​ 2550)​",2007],
     ["hl2zZLuvXL4","คนนี้หรือเปล่า เพลงประกอบละคร ตุ๊กตาเริงระบำ (2550) แพนเค้ก พอลภัทรพล",2007],
+    ["3g7lIg-zFIY","พระทิณวงศ์​ -​ ประกรณ์ วงศ์หาร (ละครพื้นบ้าน พระทิณวงศ์ 2550)​",2007],
     ["6H9gMmlFRL0","เพลงประกอบละคร เย้ยฟ้าท้าดิน ช่อง7 ปี2551",2008],
     ["19EkVMoq2iE","ทอง 9 - กัญจน์ ภักดีวิจิตร (เพลงประกอบละคร พ.ศ. 2551)",2008],
     ["YlF0LWIpVGs","ไตเติ้ลละคร รอยรักรอยบาป 2552",2009],
     ["Iv2xZKGuXAs","เสียงดนตรี ละคร​ ชิง​ชัง​ 2552",2009],
-    ["GpkmyKiZ02g","5 อันดับละครเรตติ้งสูงสุดช่อง 3 ปี 2552",2009]
+    ["GpkmyKiZ02g","5 อันดับละครเรตติ้งสูงสุดช่อง 3 ปี 2552",2009],
+    ["VTcPCXChNro","Ruk Ter Tee Sood รักเธอที่สุด | ost. Pla Boo Tong ปลาบู่ทอง (2009)",2009]
   ]},
   { n: 4, key: "kids", th: "การ์ตูน", en: "Kids & cartoons", clips: [
     ["m3hGDlCy51M","ไฮไลท์การ์ตูน 9",2000],
@@ -717,6 +720,7 @@ window.CHANNELS = [
     ["rIQ0JZWX2Gs","ช่อง9 อสมท : โดราเอมอน | พ.ศ.2543",2000],
     ["vSzNf74W91Y","ซุปเปอร์จิ๋ว | มิ.ย. 2543 | Gunn Prayurapong",2000],
     ["FHuG1rm3Avw","การ์ตูนสั้นคั่นรายการ ช่อง 7 สี ปี 2543",2000],
+    ["XeMNz7GdPTg","รวมมิตร ไฮไลท์การ์ตูน 9 | Part 3 (พฤศจิกายน-ธันวาคม 2543)",2000],
     ["vfgaCdM-fVE","โฆษณา ช่อง 9 ช่วง การ์ตูนตอนเช้า ปี 2544 [ดร.สลัมป์กับหนูน้อยอาราเล่ / ดิจิมอน / ดราก้อนบอล จีที",2001],
     ["MKUP_YmsRM0","การ์ตูน9เกมส์ 30-31มกราคม2544 (สหรัตน์ สีหมากสุก)",2001],
     ["uTCjVvi5Zkw","(โฆษณา) รายการช่อง9 ปี พ.ศ.2544 โลกการ์ตูนมหัศจรรย์",2001],
@@ -742,9 +746,12 @@ window.CHANNELS = [
     ["quEdRQ88bag","Balin การ์ตูนสั้นคั่นรายการ ช่อง 7 สี ปี 2545 (ตอนที่2)",2002],
     ["GT0Sxije9g8","DUPUIS JoJo การ์ตูนสั้นคั่นรายการ ช่อง 7 สี ปี 2545",2002],
     ["6_1J7EH7iTo","Balin การ์ตูนสั้นคั่นรายการ ช่อง 7 สี ปี 2545 (ตอนที่1)",2002],
+    ["7WM5ylMJtUY","การ์ตูน Help OP.N 117 ช่อง 7 สี ทีวีเพื่อคุณ 2545",2002],
     ["q9qPnBQKNJU","[ปี 2003] เพลงฮิต ไฮไลท์การ์ตูน 9 (06) - ดิจิมอน เทมเมอร์",2003],
     ["NjbaYEJPBKE","Balin การ์ตูนสั้นคั่นรายการ ช่อง 7 สี ปี 2546",2003],
     ["Kb1_iLukCBU","DUPUIS JoJo การ์ตูนสั้นคั่นรายการ ช่อง 7 สี ปี 2546",2003],
+    ["ChYqQe9oX7g","ช่อง 9 การ์ตูน ปี 2546-2550 / 3 #anime #cartoon",2003],
+    ["SrPvtkQABdw","ช่อง 9 การ์ตูน ปี 2546-2550 / 1 #anime #cartoon",2003],
     ["00G5QPKLYGU","Spot รายการ ITV Cartoon Club พ.ศ. 2548",2005],
     ["uookXvXi_Wc","โฆษณา iTV Cartoon Club พ.ศ. 2548",2005],
     ["L_RBgGSp38M","ไตเติ้ลรายการ \"โมเดิร์นไนน์การ์ตูน\" (2548) ทางช่อง 9 โมเดิร์นไนน์ทีวี | Yugoslav Red Cossack Fil",2005],
@@ -1484,6 +1491,10 @@ window.CHANNELS = [
     ["Ny4hkb8iWKs","The Fugitive (2000) TV Series Intro",2000],
     ["80Y-hXtLO9c","Original Cartoon Fridays Bumper - 2000",2000],
     ["-LyRcm1Looo","Dark Knight - Tv Series Intro ( 2000 )",2000],
+    ["glmjRLhstJ8","I Can't Believe These 2000s Commercials Were Real",2000],
+    ["U5x6VbxPjAo","2000s commercials from 2000, 2006",2000],
+    ["Ebx0UpW1YXQ","Trunk Monkey Byers Auto #2000scommercials #nostalgia",2000],
+    ["pw9KpZE26ZI","2000s Commercials Vol. 107",2000],
     ["R7KL3oYy0kA","Adult Swim Bumpers: Warning Swimmer's (2001)",2001],
     ["9EfmuP6A_8c","UPN Bumpers, Split Screen Credits, & Promos (October 10, 2001)",2001],
     ["p0DOSv1sA2w","*Very Rare* 2001 Nickelodeon Bumper",2001],
@@ -1499,6 +1510,9 @@ window.CHANNELS = [
     ["h_C8uOtyoGw","F1 2001 Intro",2001],
     ["crWEsN-13iQ","Pasadena Intro 2001 Soap TV Openings",2001],
     ["I2e8RlqhrSo","2001 Wendy's Chili commercial",2001],
+    ["EItvp5T77vs","June 2001 Kids WB Commercials",2001],
+    ["xnLLi3cvTDA","Acme Hour Bumper (5 of 7) Cartoon Network Looney Tunes Bugs Bunny Commercial Advertisement 2001 ",2001],
+    ["9mHS4m61sXE","Acme Hour Bumper (4 of 7) Cartoon Network Looney Tunes Bugs Bunny Commercial Advertisement 2001 ",2001],
     ["Y-AvZz9DQ00","WWE TV Intro (2002) [HD]",2002],
     ["eZa4RLTUONc","CN - 2002 Promos Bumpers",2002],
     ["oFIMxRUAzQ8","2002 Mazda SUV ZOOM ZoOOM ZOoM Car Commercial",2002],
@@ -1576,6 +1590,7 @@ window.CHANNELS = [
     ["lbxKwGhnMyc","SmackDown's 2006 Ruthless Aggression intro with current Superstars",2006],
     ["56ZprmcK-t0","Champion Cigarettes Commercial 2006",2006],
     ["Im71MQuu-lY","Moto Razr commercial (2006)",2006],
+    ["Y2t8LIV8b9E","The Most Annoying Ad of 2006 Actually WORKED 📺",2006],
     ["JyEK-exXHW4","Disney Channel next bumper Kick Buttowski: Suburban Daredevil to PROO (Early 2007) (FANMADE)",2007],
     ["pIZEifYgin8","Fox Bumpers, Split Screen Credits, & Promos (July 17, 2007)",2007],
     ["vaZI7Jvs1To","Toys”R”Us Commercial 2007",2007],
